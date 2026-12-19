@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "حصلت لخبطة بسيطة";
+    ViewData["PageClass"] = "page-not-found";
+}
+<section class="surface-card not-found-card" aria-labelledby="error-heading">
+    <partial name="_Sign" model='new SignModel("معلش", "red", "large", Role: "alert", HeadingId: "error-heading")' />
+    <p>حصلت لخبطة بسيطة يا غالي.. جرّب تاني كمان شوية.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">ارجع للقهوة</a>
+</section>

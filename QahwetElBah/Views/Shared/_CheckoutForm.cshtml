@@ -1,0 +1,19 @@
+@model CheckoutInput
+<form asp-controller="Order" asp-action="Create" method="post" class="checkout-form">
+    <div asp-validation-summary="All" role="alert"></div>
+    <div class="form-group">
+        <label asp-for="CustomerName" class="form-label">اسمك</label>
+        <input asp-for="CustomerName" type="text" class="form-control" placeholder="مثلاً: أحمد" required maxlength="60" autocomplete="name" aria-describedby="customer-name-error" />
+        <span asp-validation-for="CustomerName" id="customer-name-error"></span>
+    </div>
+    <label class="toggle-row" asp-for="IsTakeaway">
+        <span>تيك أواي (استلام من الكاشير)</span>
+        <input asp-for="IsTakeaway" />
+    </label>
+    <div class="form-group">
+        <label asp-for="TableNumber" class="form-label">رقم الترابيزة</label>
+        <input asp-for="TableNumber" type="number" min="1" max="999" class="form-control" placeholder="مثلاً: 7" aria-describedby="table-number-error" />
+        <span asp-validation-for="TableNumber" id="table-number-error"></span>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" data-checkout-submit disabled="@(ViewData["CartEmpty"] is true)">ابعت الطلب 🚀</button>
+</form>

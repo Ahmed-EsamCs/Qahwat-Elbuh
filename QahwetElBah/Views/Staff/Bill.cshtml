@@ -1,0 +1,39 @@
+@model Order
+@{
+    ViewData["Title"] = $"الحساب — {Model.Id}";
+}
+<article class="surface-card invoice-card fade-up" data-order-id="@Model.Id" data-status="@Model.Status">
+    <div class="invoice-heading">
+        <div><h1 class="invoice-title">الحساب — قهوة البح   </h1><p class="text-secondary">فاتورة رقم <strong class="tabular-nums">#@Model.Id</strong></p></div>
+        <div class="text-end">
+            <p><strong>@(Model.IsTakeaway ? "تيك أواي" : $"ترابيزة {Model.TableNumber}")</strong> • @Model.CustomerName</p>
+            <partial name="_StatusStamp" model="Model.Status" />
+        </div>
+    </div>
+    <table class="invoice-table" aria-label="تفاصيل الحساب">
+        <thead><tr><th scope="col">الصنف</th><th scope="col">الكمية</th><th scope="col">سعر الوحدة</th><th scope="col">الإجمالي</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr><td>@item.MenuItem.Name</td><td class="tabular-nums">@item.Quantity</td><td class="price">@Text.Money(item.UnitPrice)</td><td class="price">@Text.Money(item.UnitPrice * item.Quantity)</td></tr>
+            }
+        </tbody>
+    </table>
+    <div class="summary-row summary-total invoice-total"><span>الحساب الإجمالي</span><span class="price">@Text.Money(Model.Items.Sum(x => x.UnitPrice * x.Quantity))</span></div>
+    @if (Model.Status == OrderStatus.Paid)
+    {
+        <div class="paid-stamp" role="status">اتدفع</div>
+    }
+    <div class="no-print invoice-actions">
+        <div class="actions-inline">
+            <a asp-controller="Staff" asp-action="Orders" class="btn btn-secondary">رجوع للطلبات</a>
+            <button type="button" class="btn btn-secondary" data-print>طباعة الفاتورة 🖨️</button>
+            <noscript><p>للطباعة استخدم أمر الطباعة في المتصفح.</p></noscript>
+        </div>
+        <form asp-controller="Staff" asp-action="CloseBill" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-primary" disabled="@(Model.Status != OrderStatus.Served)">
+                @(Model.Status == OrderStatus.Paid ? "الحساب اتقفل ✓" : "اقفل الحساب ✓")
+            </button>
+        </form>
+    </div>
+</article>

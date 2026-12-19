@@ -1,0 +1,22 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "طلباتك يا ريّس";
+    ViewData["PageClass"] = "page-cart";
+    ViewData["CartEmpty"] = Model.Lines.Count == 0;
+}
+<div class="section-head">
+    <h1 class="section-title">طلباتك يا ريّس   </h1>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-sm">كمّل من المنيو ←</a>
+</div>
+<div class="cart-layout">
+    <section aria-labelledby="cart-items-heading" class="surface-card">
+        <h2 id="cart-items-heading" class="panel-heading">الأصناف المختارة</h2>
+        <div class="cart-lines" data-cart-items-container><partial name="_CartLines" model="Model.Lines" /></div>
+    </section>
+    <aside class="surface-card" aria-labelledby="checkout-heading">
+        <h2 id="checkout-heading" class="panel-heading">تأكيد الطلب</h2>
+        <div class="summary-row"><span>المجموع</span><span class="price" data-cart-total>@Text.Money(Model.Total)</span></div>
+        <div class="summary-row summary-total"><span>الحساب الإجمالي</span><span class="price text-accent" data-cart-total>@Text.Money(Model.Total)</span></div>
+        <partial name="_CheckoutForm" model="Model.Checkout" />
+    </aside>
+</div>

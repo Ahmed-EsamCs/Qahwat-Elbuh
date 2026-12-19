@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QahwetElBah", "QahwetElBah\QahwetElBah.csproj", "{9BE64F61-2A11-4CC3-90AD-29F6E5148B30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QahwetElBah.Tests", "QahwetElBah.Tests\QahwetElBah.Tests.csproj", "{22D185E5-F76E-48FB-A090-C31DD04E557B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9BE64F61-2A11-4CC3-90AD-29F6E5148B30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9BE64F61-2A11-4CC3-90AD-29F6E5148B30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BE64F61-2A11-4CC3-90AD-29F6E5148B30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9BE64F61-2A11-4CC3-90AD-29F6E5148B30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22D185E5-F76E-48FB-A090-C31DD04E557B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22D185E5-F76E-48FB-A090-C31DD04E557B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22D185E5-F76E-48FB-A090-C31DD04E557B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22D185E5-F76E-48FB-A090-C31DD04E557B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

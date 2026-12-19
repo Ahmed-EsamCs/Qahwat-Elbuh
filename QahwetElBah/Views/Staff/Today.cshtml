@@ -1,0 +1,25 @@
+@model TodayViewModel
+@{
+    ViewData["Title"] = "حساب النهاردة";
+}
+<div class="staff-nav-bar">
+    <h1 class="section-title">حساب النهاردة   </h1>
+    <a asp-controller="Staff" asp-action="Orders" class="btn btn-secondary btn-sm">رجوع للطلبات</a>
+</div>
+<section class="stats-grid" aria-label="ملخص اليوم" data-stagger>
+    <partial name="_StatCard" model='new StatCardModel("إجمالي إيراد النهاردة", Model.Sales.Revenue, "ج.م", "شامل كل الفواتير المقفولة", true)' />
+    <partial name="_StatCard" model='new StatCardModel("عدد الطلبات النهاردة", Model.Sales.OrderCount, "طلب", $"متوسط الفاتورة {Text.Money(Model.AverageBill)}")' />
+</section>
+<section class="surface-card fade-up" aria-labelledby="top5-heading">
+    <h2 id="top5-heading" class="top5-heading">  أكتر 5 أصناف اتطلبت النهاردة</h2>
+    <div class="top5-list">
+        @for (var i = 0; i < Model.TopSellers.Count; i++)
+        {
+            <partial name="_TopFiveRow" model="new TopFiveRowModel(Model.TopSellers[i], i + 1)" />
+        }
+        @if (Model.TopSellers.Count == 0)
+        {
+            <div class="empty-state"><p>لسه مفيش طلبات النهاردة.</p></div>
+        }
+    </div>
+</section>

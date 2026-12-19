@@ -1,0 +1,66 @@
+@model bool
+@inject IConfiguration Configuration
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var login = Model && action == "Login";
+    var home = controller == "Home" && action == "Index";
+    var subtitle = Model ? action switch
+    {
+        "Login" => "بوابة الستاف",
+        "Bill" => "الحساب والفاتورة",
+        "Today" => "تقرير اليوم",
+        _ => "إدارة الطلبات"
+    } : Configuration["Shop:BrandSubtitle"];
+}
+<header class="site-header">
+    <div class="container header-inner">
+        <a asp-controller="@(Model && !login ? "Staff" : "Home")" asp-action="@(Model && !login ? "Orders" : "Index")"
+           class="brand-logo" aria-label="قهوة البح - @(Model ? "لوحة الستاف" : "الرئيسية")">
+            <span class="brand-mark" aria-hidden="true">
+                @if (home)
+                {
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                        <path d="M6 2v2M10 2v2M14 2v2"></path>
+                    </svg>
+                }
+                else
+                {
+                    <span>  </span>
+                }
+            </span>
+            <span class="brand-text">
+                <span class="brand-title">قهوة البح</span>
+                @if (!string.IsNullOrWhiteSpace(subtitle))
+                {
+                    <span class="brand-sub">@subtitle</span>
+                }
+            </span>
+        </a>
+        @if (!login)
+        {
+            <nav class="header-nav" aria-label="@(Model ? "تنقل الستاف" : "التنقل الرئيسي")">
+                <partial name="_NavigationLinks" model="Model" />
+            </nav>
+        }
+        <div class="header-actions">
+            @if (!Model)
+            {
+                @await Component.InvokeAsync("CartSummary", new { placement = "header" })
+            }
+            else if (!login)
+            {
+                <form asp-controller="Staff" asp-action="Logout" method="post">
+                    <button class="icon-btn" type="submit">خروج</button>
+                </form>
+            }
+        </div>
+    </div>
+    @if (!login)
+    {
+        <nav class="container mobile-nav" aria-label="@(Model ? "تنقل الستاف على الموبايل" : "التنقل على الموبايل")">
+            <partial name="_NavigationLinks" model="Model" />
+        </nav>
+    }
+</header>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <partial name="_DocumentHead" />
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطي إلى المحتوى</a>
+    <partial name="_Header" model="false" />
+    <main id="main-content" class="container @ViewData["PageClass"]" tabindex="-1">
+        @RenderBody()
+    </main>
+    @await Component.InvokeAsync("CartSummary", new { placement = "mobile" })
+    @await Component.InvokeAsync("CartSummary", new { placement = "drawer" })
+    <partial name="_Toasts" />
+    <partial name="_Footer" model="false" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

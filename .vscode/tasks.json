@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-qahwet",
+      "command": "/usr/lib/dotnet/dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/QahwetElBah/QahwetElBah.csproj",
+        "-p:GenerateFullPaths=true",
+        "-clp:NoSummary"
+      ],
+      "options": {
+        "env": {
+          "DOTNET_ROOT": "/usr/lib/dotnet"
+        }
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QahwetElBah (Web)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-qahwet",
+      "program": "${workspaceFolder}/QahwetElBah/bin/Debug/net8.0/QahwetElBah.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/QahwetElBah",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5080",
+        "DOTNET_ROOT": "/usr/lib/dotnet"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Optional browser checks for the Ahwa Print MVC bindings",
+  "scripts": { "test": "node browser.cjs" },
+  "devDependencies": { "playwright": "1.65.2" }
+}

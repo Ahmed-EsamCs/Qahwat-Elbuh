@@ -1,0 +1,14 @@
+@model SignModel
+<div class="street-sign street-sign--@Model.Color street-sign--@Model.Size street-sign--tilt-@Model.Tilt @Model.CssClass"
+     data-component-id="street-sign-@Model.Size-@Model.Color" role="@Model.Role">
+    <div class="street-sign__inner">
+        @if (Model.HeadingId is not null)
+        {
+            <h1 id="@Model.HeadingId" class="street-sign__text">@Model.Text</h1>
+        }
+        else
+        {
+            <p class="street-sign__text">@Model.Text</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@model bool
+@{
+    var home = !Model && ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+}
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p><strong>قهوة البح.. مزاج وقعدة من قلب البلد</strong>   </p>
+        <div class="footer-links">
+            @if (Model)
+            {
+                <a asp-controller="Staff" asp-action="Orders">لوحة الطلبات</a>
+            }
+            else
+            {
+                <a asp-controller="@(home ? "Cart" : "Home")" asp-action="Index">@(home ? "طلباتك يا ريّس" : "المنيو")</a>
+                <a asp-controller="Staff" asp-action="Login">دخول الستاف</a>
+            }
+        </div>
+        @if (home)
+        {
+            <div class="footer-signs-row" aria-label="يفط القهوة">
+                <partial name="_Sign" model='new SignModel("متعصبنيش", "red")' />
+                <partial name="_Sign" model='new SignModel("اللي ملوش كبير يشتري له كبير", "navy", Tilt: "right")' />
+                <partial name="_Sign" model='new SignModel("يوم لك ويوم عليك", "green")' />
+            </div>
+        }
+    </div>
+</footer>

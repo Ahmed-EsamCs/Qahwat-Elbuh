@@ -1,0 +1,29 @@
+@model IReadOnlyList<Order>
+@{
+    ViewData["Title"] = "الطلبات الحالية";
+    var statuses = new[] { OrderStatus.New, OrderStatus.Preparing, OrderStatus.Served };
+}
+<div class="staff-nav-bar">
+    <div><h1 class="section-title">الطلبات الحالية  </h1><p class="staff-intro">رتّب الطلبات وحوّل كل طلب للمرحلة اللي بعدها</p></div>
+    <div class="actions-inline"><a asp-controller="Staff" asp-action="Today" class="btn btn-secondary btn-sm">حساب النهاردة   </a></div>
+</div>
+<div class="kanban-board" data-orders-board>
+    @foreach (var status in statuses)
+    {
+        var orders = Model.Where(x => x.Status == status).ToArray();
+        <section class="kanban-col" data-kanban-col="@status" aria-labelledby="col-@status">
+            <div class="kanban-col-head">
+                <h2 id="col-@status" class="column-heading">@status.ToArabic()</h2>
+                <span class="status-pill" data-status="@status">@status.ToArabic() (<span data-column-count="@status">@orders.Length</span>)</span>
+            </div>
+            @foreach (var order in orders)
+            {
+                <partial name="_OrderCard" model="order" />
+            }
+            <div class="kanban-empty" data-column-empty="@status" hidden="@(orders.Length != 0)">
+                <partial name="_Sign" model='new SignModel("مفيش طلبات هنا", status == OrderStatus.Preparing ? "orange" : status == OrderStatus.Served ? "green" : "navy")' />
+            </div>
+        </section>
+    }
+</div>
+<p class="sr-only" role="status" aria-live="polite" data-board-announcement></p>

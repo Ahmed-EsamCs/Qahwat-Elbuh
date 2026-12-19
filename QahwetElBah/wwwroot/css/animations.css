@@ -1,0 +1,85 @@
+:root {
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-slow: 480ms;
+  --ease-stamp: cubic-bezier(.2, 1.3, .4, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-med); }
+.fade-up { opacity: 1; transform: none; }
+.js.motion-ready .fade-up { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.js.motion-ready .fade-up.is-visible, .js.motion-ready .fade-up:focus-within { opacity: 1; transform: none; }
+.js.motion-ready .stagger-0 { transition-delay: 0ms; }
+.js.motion-ready .stagger-1 { transition-delay: 60ms; }
+.js.motion-ready .stagger-2 { transition-delay: 120ms; }
+.js.motion-ready .stagger-3 { transition-delay: 180ms; }
+.js.motion-ready .stagger-4 { transition-delay: 240ms; }
+.js.motion-ready .stagger-5 { transition-delay: 300ms; }
+.js .hero.is-visible .hero-title { animation: headline-enter var(--dur-slow) var(--ease-out) both; }
+.js .hero.is-visible .hero-subtitle { animation: headline-enter var(--dur-slow) 100ms var(--ease-out) both; }
+.js .hero.is-visible .hero-actions { animation: headline-enter var(--dur-slow) 180ms var(--ease-out) both; }
+.street-sign--tilt-left { --sign-tilt: -1.5deg; }
+.street-sign--tilt-right { --sign-tilt: 1.5deg; }
+.sign-enter { animation: sign-swing var(--dur-slow) var(--ease-out) both; transform-origin: 50% 0; }
+.hero-sign-overlap.sign-enter { animation: sign-slap var(--dur-slow) var(--ease-stamp) both; }
+.sign-wiggle { animation: sign-wiggle var(--dur-med) var(--ease-out); }
+.btn, .icon-btn, .qty-btn, .pin-key { transition: transform var(--dur-fast) var(--ease-out); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not([aria-disabled="true"]), .icon-btn:hover, .qty-btn:hover, .pin-key:hover { transform: translate(-1px, -2px); }
+}
+.btn:active:not(:disabled), .icon-btn:active, .qty-btn:active, .pin-key:active { transform: translate(4px, 4px); }
+.badge-bump { animation: badge-bump var(--dur-med) var(--ease-stamp); }
+.price-pop { animation: price-pop var(--dur-med) var(--ease-out); }
+.drawer-backdrop { transition: opacity var(--dur-med) var(--ease-out); }
+.cart-drawer { transition: transform var(--dur-med) var(--ease-out); }
+.line-enter { animation: line-enter var(--dur-med) var(--ease-out) both; }
+.line-exit { animation: line-exit var(--dur-fast) var(--ease-out) both; }
+.js .toast { animation: toast-enter var(--dur-med) var(--ease-out) both; }
+.toast.is-leaving { animation: toast-exit var(--dur-fast) var(--ease-out) both; }
+.js .confirm-hero.is-visible { animation: slip-print 600ms var(--ease-out) both; }
+.js .confirm-hero.is-visible .success-orb polyline { stroke-dasharray: 30; animation: check-draw var(--dur-slow) 250ms var(--ease-out) both; }
+.js .confirm-hero.is-visible .step { animation: headline-enter var(--dur-med) var(--ease-out) both; }
+.js .confirm-hero.is-visible .step:nth-child(2) { animation-delay: 80ms; }
+.js .confirm-hero.is-visible .step:nth-child(3) { animation-delay: 160ms; }
+.js .confirm-hero.is-visible .step:nth-child(4) { animation-delay: 240ms; }
+.status-slam { animation: status-slam var(--dur-med) var(--ease-stamp); }
+.order-card.is-recent { animation: ticket-pulse 1400ms var(--ease-out) 2; }
+.js .invoice-card.is-visible .paid-stamp { animation: paid-stamp var(--dur-slow) var(--ease-stamp) both; }
+.pin-dot { transition: transform var(--dur-fast) var(--ease-stamp); }
+.pin-dot.is-filled { transform: scale(1.15); }
+.js .is-pin-error { animation: pin-shake var(--dur-med) var(--ease-out); }
+.js .is-pin-error .pin-display { animation: pin-shake var(--dur-med) var(--ease-out); }
+.js .top-seller-card.is-visible .rank-badge { animation: rank-turn var(--dur-slow) var(--ease-stamp) both; }
+@keyframes headline-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sign-swing { 0% { opacity: 0; transform: rotate(calc(var(--sign-tilt) - 5deg)); } 55% { opacity: 1; transform: rotate(calc(var(--sign-tilt) + 2deg)); } 100% { opacity: 1; transform: rotate(var(--sign-tilt)); } }
+@keyframes sign-slap { from { opacity: 0; transform: translateY(-10px) rotate(-7deg) scale(1.08); } to { opacity: 1; transform: translateY(0) rotate(var(--sign-tilt)) scale(1); } }
+@keyframes sign-wiggle { 0%, 100% { transform: rotate(var(--sign-tilt)); } 40% { transform: rotate(calc(var(--sign-tilt) + 2deg)); } 70% { transform: rotate(calc(var(--sign-tilt) - 1deg)); } }
+@keyframes badge-bump { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.2) rotate(-5deg); } }
+@keyframes price-pop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-3px); } }
+@keyframes line-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes line-exit { from { opacity: 1; clip-path: inset(0); } to { opacity: 0; clip-path: inset(0 100% 0 0); } }
+@keyframes toast-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes toast-exit { to { opacity: 0; transform: translateY(8px); } }
+@keyframes slip-print { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-12px); } to { opacity: 1; clip-path: inset(0); transform: none; } }
+@keyframes check-draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+@keyframes status-slam { from { opacity: 0; transform: scale(1.25) rotate(-8deg); } to { opacity: 1; transform: rotate(-2deg); } }
+@keyframes ticket-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+@keyframes paid-stamp { from { opacity: 0; transform: rotate(-20deg) scale(1.3); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
+@keyframes pin-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(5px); } 40%, 80% { transform: translateX(-5px); } }
+@keyframes rank-turn { from { opacity: 0; transform: rotate(-12deg); } to { opacity: 1; transform: rotate(-2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+  .js.motion-ready .fade-up { transform: none; transition-property: opacity; }
+  .btn, .icon-btn, .qty-btn, .pin-key, .cart-drawer.is-open, .pin-dot.is-filled,
+  .js .hero.is-visible .hero-title, .js .hero.is-visible .hero-subtitle, .js .hero.is-visible .hero-actions,
+  .js .confirm-hero.is-visible, .js .confirm-hero.is-visible .step, .js .is-pin-error, .js .is-pin-error .pin-display { transform: none !important; animation-name: reduced-fade !important; }
+  .sign-enter, .sign-wiggle, .badge-bump, .price-pop, .line-enter, .line-exit, .toast,
+  .toast.is-leaving, .status-slam, .order-card.is-recent, .rank-badge, .paid-stamp { animation-name: reduced-fade !important; }
+  .js .confirm-hero.is-visible .success-orb polyline { animation: none; stroke-dashoffset: 0; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms !important; }
+}
+@keyframes reduced-fade { from { opacity: .99; } to { opacity: 1; } }
+@media print { .js.motion-ready .fade-up { opacity: 1; transform: none; } }

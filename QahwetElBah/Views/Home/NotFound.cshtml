@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "الصفحة دي مش هنا";
+    ViewData["PageClass"] = "page-not-found";
+}
+<section class="surface-card not-found-card" aria-labelledby="not-found-heading">
+    <partial name="_Sign" model='new SignModel("متعصبنيش", "green", "large", Role: "alert", HeadingId: "not-found-heading")' />
+    <partial name="_Sign" model='new SignModel("الصفحة دي مش هنا", "red", Tilt: "right")' />
+    <p class="text-secondary">الرابط ده غلط أو الصفحة اتشالت.. ارجع اطلبلك كوباية شاي أحسن.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">رجوع للرئيسية</a>
+</section>

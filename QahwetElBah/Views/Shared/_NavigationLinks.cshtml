@@ -1,0 +1,18 @@
+@model bool
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+@if (Model)
+{
+    <a asp-controller="Staff" asp-action="Orders" class="nav-link" aria-current="@(action == "Orders" ? "page" : null)">الطلبات الحالية</a>
+    <a asp-controller="Staff" asp-action="Today" class="nav-link" aria-current="@(action == "Today" ? "page" : null)">حساب النهاردة</a>
+    <a asp-controller="Home" asp-action="Index" class="nav-link">صفحة الزبون</a>
+}
+else
+{
+    <a asp-controller="Home" asp-action="Index" class="nav-link" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)">المنيو</a>
+    <a asp-controller="Home" asp-action="Index" asp-fragment="top-sellers" class="nav-link">الأكتر طلباً</a>
+    <a asp-controller="Cart" asp-action="Index" class="nav-link" aria-current="@(controller == "Cart" ? "page" : null)">طلباتك يا ريّس</a>
+    <a asp-controller="Staff" asp-action="Login" class="nav-link">دخول الستاف</a>
+}

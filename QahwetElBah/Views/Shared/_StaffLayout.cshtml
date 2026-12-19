@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <partial name="_DocumentHead" />
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطي إلى المحتوى</a>
+    <partial name="_Header" model="true" />
+    <main id="main-content" class="container" tabindex="-1">
+        @RenderBody()
+    </main>
+    <partial name="_Toasts" />
+    <partial name="_Footer" model="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

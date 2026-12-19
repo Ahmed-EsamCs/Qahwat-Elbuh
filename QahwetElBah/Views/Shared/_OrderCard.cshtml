@@ -1,0 +1,33 @@
+@model Order
+<article class="order-card" data-order-id="@Model.Id" data-status="@Model.Status" data-created-at="@Model.CreatedAt.ToString("O")">
+    <div class="order-card-head">
+        <strong class="tabular-nums">#@Model.Id — @(Model.IsTakeaway ? "تيك أواي" : $"ترابيزة {Model.TableNumber}")</strong>
+        <span class="order-age">@Text.TimeAgoArabic(Model.CreatedAt)</span>
+    </div>
+    <p class="order-customer">الزبون: @Model.CustomerName</p>
+    <ul class="order-items-list">
+        @foreach (var item in Model.Items)
+        {
+            <li>• @item.MenuItem.Name × @item.Quantity</li>
+        }
+    </ul>
+    <div class="order-card-actions">
+        @if (Model.Status is OrderStatus.New or OrderStatus.Preparing)
+        {
+            <form asp-controller="Staff" asp-action="Advance" asp-route-id="@Model.Id" method="post" data-ajax="staff">
+                <input type="hidden" name="expectedStatus" value="@Model.Status" />
+                <button type="submit" class="btn @(Model.Status == OrderStatus.New ? "btn-primary" : "btn-copper") btn-sm btn-block">
+                    @(Model.Status == OrderStatus.New ? "ابدأ التحضير ←" : "جاهز للتسليم ←")
+                </button>
+            </form>
+        }
+        else if (Model.Status == OrderStatus.Served)
+        {
+            <form asp-controller="Staff" asp-action="CloseBill" asp-route-id="@Model.Id" method="post" data-ajax="staff">
+                <input type="hidden" name="returnUrl" value="@Url.Action("Orders", "Staff")" />
+                <button type="submit" class="btn btn-secondary btn-sm btn-block">اقفل الحساب ✓</button>
+            </form>
+        }
+        <a asp-controller="Staff" asp-action="Bill" asp-route-id="@Model.Id" class="btn @(Model.Status == OrderStatus.Served ? "btn-primary" : "btn-secondary") btn-sm">الحساب</a>
+    </div>
+</article>

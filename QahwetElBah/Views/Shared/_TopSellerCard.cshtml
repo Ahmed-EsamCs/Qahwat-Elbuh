@@ -1,0 +1,25 @@
+@model TopSellerCardModel
+<article class="top-seller-card @(Model.Rank == 1 ? "is-rank-1" : "")" data-item-id="@Model.Item.Id"
+         data-item-name="@Model.Item.Name" data-item-price="@Model.Item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+         data-category-id="@DisplayText.CategoryKey(Model.Item.Category)">
+    <div class="rank-row">
+        <span class="rank-badge">#@Model.Rank @(Model.Rank == 1 ? "نجم القعدة" : "")</span>
+        <span class="order-count-pill tabular-nums"><span data-count-up="@Model.Seller.Quantity">@Text.Number(Model.Seller.Quantity)</span> طلب</span>
+    </div>
+    <div>
+        <h3 class="menu-card-title">@Model.Item.Name</h3>
+        @if (!string.IsNullOrWhiteSpace(Model.Item.Description))
+        {
+            <p class="menu-card-desc">@Model.Item.Description</p>
+        }
+    </div>
+    <div class="menu-card-footer">
+        <span class="item-price price">@Text.Money(Model.Item.Price)</span>
+        <form asp-controller="Cart" asp-action="Add" method="post" data-ajax="cart">
+            <input type="hidden" name="itemId" value="@Model.Item.Id" />
+            <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString#top-sellers" />
+            <button type="submit" class="btn @(Model.Rank == 1 ? "btn-primary" : "btn-secondary") btn-sm"
+                    disabled="@(!Model.Item.IsAvailable)" aria-disabled="@(!Model.Item.IsAvailable ? "true" : null)">ضيف للطلب</button>
+        </form>
+    </div>
+</article>

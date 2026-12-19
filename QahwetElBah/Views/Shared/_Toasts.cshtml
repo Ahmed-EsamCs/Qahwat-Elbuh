@@ -1,0 +1,14 @@
+@{
+    var value = TempData["Toast"] as string;
+    var parts = value?.Split('|', 2);
+    var type = parts?.Length == 2 && parts[0] == "success" ? "success" : "error";
+}
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false">
+    @if (parts?.Length == 2)
+    {
+        <div class="toast is-@type" role="status" data-toast>
+            <span>@parts[1]</span>
+            <button type="button" class="toast-dismiss" data-toast-dismiss aria-label="اقفل الرسالة">✕</button>
+        </div>
+    }
+</div>

@@ -1,0 +1,105 @@
+@model HomeViewModel
+@inject IConfiguration Configuration
+@{
+    ViewData["Title"] = "شاي على الفحم وقعدة تظبط الدماغ";
+    var opening = Configuration["Shop:OpeningText"];
+    var items = Model.Categories.SelectMany(x => x.MenuItems).ToDictionary(x => x.Id);
+    var leader = Model.TopSellers.FirstOrDefault();
+    var leaderItem = leader is not null ? items.GetValueOrDefault(leader.MenuItemId) : null;
+    var ranges = new[] { ("today", "النهاردة", ReportPeriod.Today), ("week", "الأسبوع ده", ReportPeriod.ThisWeek), ("all", "كل الأوقات", ReportPeriod.AllTime) };
+    var dividers = new[] { new SignModel("اللي اتلسع من الشوربة ينفخ في الشاي", "green", Tilt: "right", CssClass: "street-sign--full", Role: "separator"),
+        new SignModel("معلش", "orange", CssClass: "street-sign--full", Role: "separator"),
+        new SignModel("طنش", "red", Tilt: "right", CssClass: "street-sign--full", Role: "separator") };
+}
+<section class="hero fade-up" aria-labelledby="hero-heading">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(opening))
+            {
+                <span class="hero-eyebrow">@opening</span>
+            }
+            <h1 id="hero-heading" class="hero-title">أهلاً بيك يا عواطلي في قهوة البح</h1>
+            <p class="hero-subtitle">اقعد.. الدخان والمزاج علينا</p>
+            <div class="hero-actions">
+                <a href="#menu-section" class="btn btn-primary">شوف المنيو   </a>
+                <a href="#top-sellers" class="btn btn-secondary">الأكتر طلباً  </a>
+            </div>
+        </div>
+        <div class="hero-photo-wrap">
+            <div class="hero-photo-box" aria-label="صورة القهوة ومعلومات سريعة">
+                <img src="~/images/hero-tea.webp" alt="قعدة قهوة البح بالليل" width="640" height="440" fetchpriority="high" />
+                <div class="hero-bento-card">
+                    <div class="hero-stat-row"><span>  فحم طبيعي</span><strong class="price">جاهز طول الليل</strong></div>
+                    <div class="hero-stat-row">
+                        <span>@(leaderItem?.Name ?? "لسه مفيش طلبات في الفترة دي")</span>
+                        <strong class="price text-mustard">@(leaderItem is not null ? Text.Money(leaderItem.Price) : "—")</strong>
+                    </div>
+                    <div class="hero-stat-row"><span>⚡ طلبك من الترابيزة</span><strong>بيوصل في دقايق</strong></div>
+                </div>
+            </div>
+            <partial name="_Sign" model='new SignModel("داري شيشتك تقيد", "navy", "medium", CssClass: "hero-sign-overlap")' />
+        </div>
+    </div>
+</section>
+<div class="tile-strip" aria-hidden="true"></div>
+<section id="top-sellers" class="fade-up" aria-labelledby="top-sellers-heading">
+    <div class="section-head">
+        <h2 id="top-sellers-heading" class="section-title">  الأكتر طلباً</h2>
+        <nav class="filter-tabs" aria-label="فلتر الأكتر طلباً">
+            @foreach (var (range, label, period) in ranges)
+            {
+                <a asp-controller="Home" asp-action="Index" asp-route-range="@range" asp-fragment="top-sellers"
+                   class="filter-tab @(Model.Period == period ? "is-active" : "")" aria-current="@(Model.Period == period ? "true" : null)">@label</a>
+            }
+        </nav>
+    </div>
+    @if (Model.TopSellers.Count == 0)
+    {
+        <div class="empty-state"><p>لسه مفيش طلبات في الفترة دي.. اختار حاجة من المنيو وابدأ القعدة.</p></div>
+    }
+    else
+    {
+        <div class="bento-grid" data-stagger>
+            @for (var i = 0; i < Model.TopSellers.Count; i++)
+            {
+                var seller = Model.TopSellers[i];
+                if (items.TryGetValue(seller.MenuItemId, out var item))
+                {
+                    <partial name="_TopSellerCard" model="new TopSellerCardModel(seller, item, i + 1)" />
+                }
+            }
+        </div>
+    }
+</section>
+<div class="tile-strip" aria-hidden="true"></div>
+<section id="menu-section" class="fade-up" aria-labelledby="menu-heading">
+    <div class="section-head"><h2 id="menu-heading" class="section-title">   المنيو</h2></div>
+    <div class="category-chips" role="navigation" aria-label="أقسام المنيو">
+        <a href="#menu-section" class="chip is-active" data-category-chip="all" aria-current="true">الكل</a>
+        @foreach (var category in Model.Categories)
+        {
+            <a href="#category-@category.Id" class="chip" data-category-chip="@DisplayText.CategoryKey(category)">@DisplayText.CategoryIcon(category) @category.Name</a>
+        }
+    </div>
+    @for (var i = 0; i < Model.Categories.Count; i++)
+    {
+        var category = Model.Categories[i];
+        <div id="category-@category.Id" class="category-group" data-category-group="@DisplayText.CategoryKey(category)">
+            <h3 class="category-heading">@DisplayText.CategoryIcon(category) @category.Name</h3>
+            <div class="menu-grid" data-stagger>
+                @foreach (var item in category.MenuItems.OrderBy(x => x.Id))
+                {
+                    <partial name="_MenuRow" model="item" />
+                }
+            </div>
+        </div>
+        @if (i < Model.Categories.Count - 1)
+        {
+            <partial name="_Sign" model="dividers[i % dividers.Length]" />
+        }
+    }
+    <div class="menu-grid" hidden aria-hidden="true" data-menu-skeleton>
+        <div class="menu-card"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-copy"></div></div>
+    </div>
+</section>

@@ -1,0 +1,35 @@
+@model Order
+@{
+    ViewData["Title"] = "تمام يا غالي";
+    var statuses = Enum.GetValues<OrderStatus>();
+}
+<section class="surface-card confirm-hero fade-up" data-order-id="@Model.Id" data-status="@Model.Status">
+    <div class="success-orb" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+    </div>
+    <h1 class="confirm-heading">تمام يا غالي، طلبك وصل وهيجيلك حالاً</h1>
+    <p class="text-secondary">طلب رقم <strong class="tabular-nums text-mustard">#@Model.Id</strong> •
+        @(Model.IsTakeaway ? "تيك أواي" : $"ترابيزة {Model.TableNumber}") • باسم <strong>@Model.CustomerName</strong></p>
+    <ol class="stepper" aria-label="حالة الطلب">
+        @for (var i = 0; i < statuses.Length; i++)
+        {
+            var status = statuses[i];
+            <li class="step @(status < Model.Status ? "is-done" : status == Model.Status ? "is-current" : "")"
+                data-status="@status" aria-current="@(status == Model.Status ? "step" : null)">
+                <span class="step-dot" aria-hidden="true">@(status < Model.Status ? "✓" : (i + 1).ToString())</span>
+                <span class="step-label">@status.ToArabic()</span>
+            </li>
+        }
+    </ol>
+    <div class="confirm-details">
+        <h2 class="confirm-details-heading">تفاصيل الطلب</h2>
+        @foreach (var item in Model.Items)
+        {
+            <div class="summary-row"><span>@item.MenuItem.Name × @item.Quantity</span><span class="price">@Text.Money(item.UnitPrice * item.Quantity)</span></div>
+        }
+        <div class="summary-row summary-total"><span>الحساب الإجمالي</span><span class="price text-accent">@Text.Money(Model.Items.Sum(x => x.UnitPrice * x.Quantity))</span></div>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">ارجع للمنيو   </a>
+</section>

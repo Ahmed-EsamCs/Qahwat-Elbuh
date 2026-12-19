@@ -1,0 +1,8 @@
+@model StatCardModel
+<article class="stat-card fade-up">
+    <span class="stat-label">@Model.Label</span>
+    <strong class="stat-value @(Model.IsMoney ? "price" : "tabular-nums")">
+        <span data-count-up="@Model.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)">@Text.Number(Model.Value)</span> @Model.Suffix
+    </strong>
+    <span class="stat-note">@Model.Note</span>
+</article>

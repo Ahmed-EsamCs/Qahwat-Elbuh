@@ -1,0 +1,5 @@
+@model TopFiveRowModel
+<div class="top5-row" data-item-id="@Model.Seller.MenuItemId">
+    <div><strong>#@Model.Rank @Model.Seller.Name</strong> <span class="top5-count">(@Text.Number(Model.Seller.Quantity) طلب)</span></div>
+    <strong class="price text-accent">@Text.Money(Model.Seller.Revenue)</strong>
+</div>

@@ -1,0 +1,37 @@
+@model IReadOnlyList<CartLine>
+@if (Model.Count == 0)
+{
+    <div class="empty-state" role="status">
+        <partial name="_Sign" model='new SignModel("اقعد والدخان علينا", "navy", "large")' />
+        <p class="empty-state-copy"><strong>الطلبات فاضية.. اطلب حاجة تسند قلبك!</strong></p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-sm">شوف المنيو</a>
+    </div>
+}
+@foreach (var line in Model)
+{
+    <article class="cart-line" data-item-id="@line.MenuItemId" data-item-name="@line.Name"
+             data-item-price="@line.UnitPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-quantity="@line.Quantity">
+        <div class="cart-line-info">
+            <span class="cart-line-name">@line.Name</span>
+            <span class="cart-line-price price">@Text.Money(line.LineTotal)</span>
+        </div>
+        <div class="cart-line-controls">
+            <form asp-controller="Cart" asp-action="Decrease" method="post" data-ajax="cart">
+                <input type="hidden" name="itemId" value="@line.MenuItemId" />
+                <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Cart")" />
+                <button type="submit" class="qty-btn" aria-label="قلل الكمية لـ @line.Name">−</button>
+            </form>
+            <span class="qty-value tabular-nums">@line.Quantity</span>
+            <form asp-controller="Cart" asp-action="Increase" method="post" data-ajax="cart">
+                <input type="hidden" name="itemId" value="@line.MenuItemId" />
+                <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Cart")" />
+                <button type="submit" class="qty-btn" aria-label="زوّد الكمية لـ @line.Name">+</button>
+            </form>
+            <form asp-controller="Cart" asp-action="Remove" method="post" data-ajax="cart">
+                <input type="hidden" name="itemId" value="@line.MenuItemId" />
+                <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Cart")" />
+                <button type="submit" class="qty-btn text-danger" aria-label="امسح @line.Name">✕</button>
+            </form>
+        </div>
+    </article>
+}

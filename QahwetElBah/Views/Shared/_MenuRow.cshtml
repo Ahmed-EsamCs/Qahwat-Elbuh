@@ -1,0 +1,46 @@
+@model MenuItem
+@{
+    var key = DisplayText.CategoryKey(Model.Category);
+}
+<article class="menu-card @(!Model.IsAvailable ? "is-out-of-stock" : "")" data-item-id="@Model.Id"
+         data-item-name="@Model.Name" data-item-price="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-category-id="@key">
+    <div class="item-media" data-tone="@(key == "cold-drinks" ? "seafoam" : "saffron")">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name" loading="lazy" width="320" height="220" />
+        }
+        <div class="item-media-placeholder" aria-hidden="true">@DisplayText.CategoryIcon(Model.Category)</div>
+    </div>
+    <div class="menu-card-body">
+        @if (Model.IsAvailable)
+        {
+            <h4 class="menu-card-title">@Model.Name</h4>
+        }
+        else
+        {
+            <div class="item-title-row">
+                <h4 class="menu-card-title is-struck-through">@Model.Name</h4>
+                <partial name="_Sign" model='new SignModel("طنش", "orange", Tilt: "right", Role: "status")' />
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="menu-card-desc">@Model.Description</p>
+        }
+    </div>
+    <div class="menu-card-footer">
+        <span class="item-price price">@Text.Money(Model.Price)</span>
+        @if (Model.IsAvailable)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post" data-ajax="cart">
+                <input type="hidden" name="itemId" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString#menu-section" />
+                <button type="submit" class="btn btn-primary btn-sm">ضيف للطلب</button>
+            </form>
+        }
+        else
+        {
+            <button type="button" class="btn btn-secondary btn-sm" disabled aria-disabled="true">ضيف للطلب</button>
+        }
+    </div>
+</article>

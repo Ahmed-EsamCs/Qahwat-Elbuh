@@ -1,0 +1,33 @@
+@model StaffLoginInput
+@{
+    ViewData["Title"] = "دخول الستاف";
+    var invalid = !ViewData.ModelState.IsValid;
+}
+<section class="surface-card pin-card fade-up @(invalid ? "is-pin-error" : "")" aria-labelledby="staff-login-heading">
+    <h1 id="staff-login-heading" class="pin-heading">دخول الستاف 🔐</h1>
+    <p class="pin-intro">اكتب الرقم السري عشان تفتح لوحة الطلبات</p>
+    @if (invalid)
+    {
+        <div class="pin-error"><partial name="_Sign" model='new SignModel("معلش، الرقم مش صح", "red", Role: "alert")' /></div>
+    }
+    <form asp-controller="Staff" asp-action="Login" method="post">
+        <div asp-validation-summary="All" role="alert"></div>
+        <div class="form-group">
+            <label asp-for="Pin" class="form-label">الرقم السري</label>
+            <input asp-for="Pin" type="password" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}"
+                   class="form-control pin-display" placeholder="••••" required autocomplete="one-time-code" aria-describedby="pin-error" />
+            <span asp-validation-for="Pin" id="pin-error"></span>
+        </div>
+        <div class="pin-dots" aria-hidden="true"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+        <div class="pin-keypad" data-pin-keypad aria-label="لوحة أرقام الرقم السري">
+            @for (var i = 1; i <= 9; i++)
+            {
+                <button type="button" class="pin-key" data-pin-key="@i">@i</button>
+            }
+            <button type="button" class="pin-key text-danger" data-pin-key="clear">مسح</button>
+            <button type="button" class="pin-key" data-pin-key="0">0</button>
+            <button type="button" class="pin-key" data-pin-key="back" aria-label="رجوع">⌫</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+    </form>
+</section>
